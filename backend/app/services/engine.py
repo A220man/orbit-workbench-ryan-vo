@@ -357,7 +357,8 @@ body {{ margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font
         col_w, lx, rx, uh = 18, 120, w - 138, h - 100
         p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">',
              self._rect(0, 0, w, h, t["bg"])]
-        elems += 2
+             self._rect(0, 0, w, h, t["bg"]),
+             self._text(20, 20, content.title, t["accent"], 14, 700, False),
 
         ly, gap = 50, 16
         sc_l = (uh - (gap * (len(lefts) - 1))) / tot_l
