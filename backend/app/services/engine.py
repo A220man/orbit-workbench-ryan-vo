@@ -316,6 +316,7 @@ body {{ margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font
         p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">',
              self._rect(0, 0, w, h, t["bg"])]
         elems += 2
+        p.append(self._text(20, 20, content.title, t["accent"], 14, 700, False)),
 
         cx, cy, rw, rh, rval = 4, 4, w - 8, h - 8, total
         for i, item in enumerate(items):
@@ -356,9 +357,9 @@ body {{ margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font
 
         col_w, lx, rx, uh = 18, 120, w - 138, h - 100
         p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">',
-             self._rect(0, 0, w, h, t["bg"])]
-             self._rect(0, 0, w, h, t["bg"]),
-             self._text(20, 20, content.title, t["accent"], 14, 700, False),
+        self._rect(0, 0, w, h, t["bg"]),
+        ]
+        p.append(self._text(20, 20, content.title, t["accent"], 14, 700, False)),
 
         ly, gap = 50, 16
         sc_l = (uh - (gap * (len(lefts) - 1))) / tot_l
@@ -413,6 +414,7 @@ body {{ margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font
              f'<line x1="{xl}" y1="{yt}" x2="{xl}" y2="{yb}" stroke="{t["border"]}" stroke-width="1.5"/>',
              f'<line x1="{xr}" y1="{yt}" x2="{xr}" y2="{yb}" stroke="{t["border"]}" stroke-width="1.5"/>']
         elems += 6
+        p.append(self._text(20, 20, content.title, t["accent"], 14, 700, False)),
 
         for item in items:
             va, vb = item.get("a", 50), item.get("b", 50)
@@ -445,6 +447,7 @@ body {{ margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font
         p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">',
              self._rect(0, 0, w, h, t["bg"])]
         elems += 2
+        p.append(self._text(20, 20, content.title, t["accent"], 14, 700, False)),
 
         cy = 60
         for item in items:
@@ -475,6 +478,7 @@ body {{ margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font
         p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">',
              self._rect(0, 0, w, h, t["bg"])]
         elems += 2
+        p.append(self._text(20, 20, content.title, t["accent"], 14, 700, False)),
 
         cell_colors = []
         for c in cats:
