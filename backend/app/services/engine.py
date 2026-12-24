@@ -512,9 +512,10 @@ body {{ margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font
         alen = w - (mx * 2)
 
         p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="auto">',
+             self._text(36, 16, content.title, t["accent"], 14, 700, False, "start"),  # diagram title
              self._rect(0, 0, w, h, t["bg"]),
              f'<line x1="{mx}" y1="{ay}" x2="{w - mx}" y2="{ay}" stroke="{t["border_dark"]}" stroke-width="1.5"/>']
-        elems += 3
+        elems += 4
 
         for tick in [0, 25, 50, 75, 100]:
             tx = mx + ((tick / 100.0) * alen)
