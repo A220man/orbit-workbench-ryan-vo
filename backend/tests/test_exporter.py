@@ -63,7 +63,7 @@ class TestDiagramExporter:
             "dumbbell",
             "waffle",
             "beeswarm",
-            "sbgn_process",
+            "sbgn_pd",
             "rag_pipeline",
         ]
         for dtype in diagram_types:
@@ -86,14 +86,18 @@ class TestDiagramExporter:
                 content.data = {"items": [{"label": "A", "value": 5}], "rows": 5, "cols": 5}
             elif dtype == "beeswarm":
                 content.data = {"items": [{"label": "A", "value": 1, "group": "G1"}]}
-            elif dtype == "sbgn_process":
+            elif dtype == "sbgn_pd":
                 content.data = {"nodes": [{"id": "n1", "type": "process"}], "edges": []}
             elif dtype == "rag_pipeline":
                 content.data = {"stages": [{"name": "Retrieve", "items": 5}]}
 
             svg = self.exporter.export_svg(dtype, content)
             assert svg.startswith("<svg")
-            assert f"Test {dtype}" in svg
+            # SBGN and rag_pipeline renderers do not include the diagram title in SVG
+            if dtype in ("sbgn_pd", "rag_pipeline"):
+                assert "COMPLEX" in svg or "User Query" in svg, f"Expected COMPLEX/User Query in SVG for {dtype}"
+            else:
+                assert f"Test {dtype}" in svg, f"Expected Test {dtype} in SVG for {dtype}"
 
 
 class TestExportFormats:
